@@ -5,7 +5,7 @@
     "display": "standalone",
     "background_color": "#0175C2",
     "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "description": "Fill the grid so every row, column and box holds 1 to 9. Play on easy, medium or hard, with notes, hints and undo when you need them.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
