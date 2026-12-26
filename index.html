@@ -17,6 +17,7 @@
 
   <meta charset="UTF-8">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <meta name="description" content="Fill the grid so every row, column and box holds 1 to 9. Play on easy, medium or hard, with notes, hints and undo when you need them.">
 
   <!-- iOS meta tags & icons -->
@@ -30,8 +31,27 @@
 
   <title>sudoku</title>
   <link rel="manifest" href="manifest.json">
+
+  <style>
+    html, body { height: 100%; margin: 0; padding: 0; overflow: hidden; background: #15110f; }
+    body { display: grid; grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); height: 100dvh; }
+    #flutter_host { position: relative; overflow: hidden; }
+    /* The logo sits in its own strip so that it never covers the game. */
+    #maker { display: flex; justify-content: center; padding-bottom: env(safe-area-inset-bottom); }
+    #maker img { display: block; width: auto; height: 44px; }
+    @media (max-height: 480px) { #maker img { height: 32px; } }
+    /* Phones held sideways have width to spare but not height. */
+    @media (max-height: 480px) and (min-width: 640px) {
+      body { grid-template: minmax(0, 1fr) / minmax(0, 1fr) auto; }
+      #maker { align-items: end; padding-right: env(safe-area-inset-right); }
+    }
+  </style>
 </head>
 <body>
+  <!-- Flutter renders into this host (see flutter_bootstrap.js). -->
+  <div id="flutter_host"></div>
+  <footer id="maker"><img src="icons/tinderbox-labs.svg" alt="Tinderbox Labs" width="122" height="44"></footer>
+
   <!--
     You can customize the "flutter_bootstrap.js" script.
     This is useful to provide a custom configuration to the Flutter loader
